@@ -13,6 +13,8 @@ interface SectionHeadingProps {
   /** Muestra la bajada en grande, encendiéndose palabra por palabra al scrollear. */
   highlightDescription?: boolean;
   className?: string;
+  /** "h1" cuando es el título principal de la página. */
+  as?: "h1" | "h2";
 }
 
 export function SectionHeading({
@@ -23,6 +25,7 @@ export function SectionHeading({
   action,
   highlightDescription = false,
   className = "",
+  as = "h2",
 }: SectionHeadingProps) {
   const heading = (
     <div className={`max-w-3xl ${centered && !action ? "mx-auto text-center" : ""}`}>
@@ -34,7 +37,7 @@ export function SectionHeading({
         </Reveal>
       )}
       <SplitReveal
-        as="h2"
+        as={as}
         text={title}
         delay={tag ? 0.08 : 0}
         className="mt-4 text-3xl md:text-4xl lg:text-[2.75rem] font-bold text-text-primary leading-[1.12] tracking-tight text-balance"

@@ -37,6 +37,7 @@ export default function ServiciosPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             tag="Servicios"
+            as="h1"
             title="Encontrá el servicio que necesitás"
             description="Ofrecemos un abordaje integral: prevención, diagnóstico por imágenes, consultas médicas, intervencionismo, tratamientos y acompañamiento."
           />

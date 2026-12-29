@@ -6,6 +6,7 @@ import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { HeaderThemeProvider } from "@/components/layout/HeaderTheme";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
+import { OrganizationJsonLd } from "@/components/JsonLd";
 import "./globals.css";
 
 const inter = Inter({
@@ -22,6 +23,8 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ucmlaplata.com"),
+  // "./" se resuelve contra la ruta de cada página: canonical propio en todas.
+  alternates: { canonical: "./" },
   title: {
     default: "UCM – Unidad de Cuidado Mamario | La Plata y City Bell",
     template: "%s | UCM – Unidad de Cuidado Mamario",
@@ -76,6 +79,7 @@ export default function RootLayout({
       className={`${inter.variable} ${manrope.variable} antialiased`}
     >
       <body className="min-h-screen flex flex-col text-text-primary">
+        <OrganizationJsonLd />
         {/*
           Framer Motion serializa el estado inicial de las animaciones
           (`opacity:0`) en el HTML estático. Sin JavaScript nunca se dispara la

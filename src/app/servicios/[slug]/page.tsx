@@ -19,7 +19,7 @@ import { ProfessionalCard } from "@/components/cards/ProfessionalCard";
 import { EquipmentCard } from "@/components/cards/EquipmentCard";
 import { getServiceBySlug, services } from "@/data/services";
 import { getProfessionalBySlug } from "@/data/professionals";
-import { getLocationName } from "@/data/locations";
+import { getLocationName, locations } from "@/data/locations";
 import { getEquipmentBySlug } from "@/data/equipment";
 import { appointmentLinks } from "@/data/appointments";
 import { publicFileExists } from "@/lib/publicAssets";
@@ -42,9 +42,15 @@ export async function generateMetadata({
     return { title: "Servicio no encontrado" };
   }
 
+  // La ciudad sale de las sedes que ofrecen el servicio, no se escribe a mano.
+  const ciudades = locations
+    .filter((l) => l.servicesAvailable.includes(service.slug))
+    .map((l) => l.city)
+    .join(" y ");
+
   return {
-    title: service.name,
-    description: service.shortDescription,
+    title: ciudades ? `${service.name} en ${ciudades}` : service.name,
+    description: ciudades ? `${service.shortDescription} En UCM, ${ciudades}.` : service.shortDescription,
   };
 }
 

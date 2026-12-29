@@ -45,7 +45,7 @@ export default function HomePage() {
         tag="Unidad de Cuidado Mamario"
         title="Cuidado integral para cada etapa de tu salud mamaria"
         description="Prevención, diagnóstico, tratamiento y seguimiento con tecnología especializada y un equipo multidisciplinario que te acompaña en todo el proceso."
-        image="/images/hero-home.png"
+        image="/images/hero-home.webp"
         imageAlt="Profesional médica acompañando a una paciente durante una consulta"
       >
         <PrimaryButton href="/turnos" size="lg">
